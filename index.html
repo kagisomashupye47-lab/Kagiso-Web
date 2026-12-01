@@ -3,207 +3,313 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#071b16">
-<title>Jersey IQ — Football Quiz</title>
+<meta name="theme-color" content="#f7faff">
+<meta name="description" content="Kagiso Web creates modern, responsive websites for growing businesses.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kagiso Web | Websites that move businesses forward">
+<meta property="og:description" content="Kagiso Web creates modern, responsive websites for growing businesses.">
+<title>Kagiso Web | Websites that move businesses forward</title>
 <style>
-:root{--bg:#071b16;--panel:#102820;--panel2:#17372c;--lime:#c7ff4d;--muted:#a8b9b0;--white:#f5f8f5;--red:#ff626d;--line:#29483c}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -20%,#1d4936 0,#071b16 55%);color:var(--white);font-family:Inter,system-ui,Arial,sans-serif;min-height:100vh}
-button,select{font:inherit}button{cursor:pointer}
-.wrap{width:min(920px,100% - 28px);margin:auto;padding:24px 0 48px}
-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}
-.brand{font-weight:950;letter-spacing:-1px;font-size:1.35rem}.brand span{color:var(--lime)}
-.pill{border:1px solid var(--line);border-radius:99px;padding:8px 12px;color:var(--muted);font-size:.78rem}
-.panel{background:linear-gradient(145deg,rgba(20,53,41,.97),rgba(12,35,28,.97));border:1px solid var(--line);border-radius:24px;padding:clamp(20px,5vw,38px);box-shadow:0 22px 70px #0005}
-.hero{text-align:center}.eyebrow{color:var(--lime);font-size:.75rem;font-weight:800;letter-spacing:2px;text-transform:uppercase}
-h1{font-size:clamp(2.1rem,7vw,4.2rem);line-height:.98;letter-spacing:-3px;margin:13px 0}
-.sub{color:var(--muted);line-height:1.6;max-width:550px;margin:12px auto 26px}
-.settings{display:grid;grid-template-columns:1fr 1fr;gap:14px;text-align:left;margin:24px auto;max-width:600px}
-.field label{display:block;font-size:.78rem;color:var(--muted);margin:0 0 7px 3px}
-select{width:100%;padding:13px 14px;background:#081e17;color:var(--white);border:1px solid var(--line);border-radius:12px;outline:none}
-.primary{background:var(--lime);color:#102015;border:0;border-radius:13px;padding:15px 25px;font-weight:900;box-shadow:0 7px 0 #82b52c;transition:.15s}
-.primary:active{transform:translateY(4px);box-shadow:0 3px 0 #82b52c}
-.secondary{background:transparent;color:var(--white);border:1px solid var(--line);border-radius:12px;padding:12px 18px;font-weight:750}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
-.stat{background:#081e17;border:1px solid var(--line);border-radius:14px;padding:13px}.stat strong{display:block;font-size:1.35rem;color:var(--lime)}.stat small{color:var(--muted)}
-.hidden{display:none!important}
-.game-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
-.progress{height:7px;background:#061810;border-radius:20px;overflow:hidden;margin:12px 0 22px}.progress div{height:100%;width:0;background:var(--lime);transition:width .25s}
-.questionline{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:.85rem}
-.timer{font-weight:900;color:var(--lime);font-variant-numeric:tabular-nums}.timer.danger{color:var(--red)}
-.prompt{text-align:center;font-size:clamp(1.3rem,4vw,2rem);font-weight:850;margin:10px 0 20px}
-.jersey-stage{display:flex;justify-content:center;align-items:center;min-height:210px;margin:8px 0 20px}
-.jersey{width:190px;height:205px;filter:drop-shadow(0 16px 18px #0006)}
-.answers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.answer{background:#0a2119;border:1px solid var(--line);color:var(--white);padding:17px 10px;border-radius:14px;font-weight:850;font-size:1rem;min-height:62px;transition:.15s}
-.answer:hover:not(:disabled){border-color:var(--lime);transform:translateY(-2px)}
-.answer:disabled{cursor:default;opacity:.88}.answer.correct{background:#244d2e;border-color:#8bdc65}.answer.wrong{background:#54252a;border-color:var(--red)}
-.feedback{text-align:center;min-height:27px;margin:15px 0;color:var(--muted);font-weight:700}
-.game-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;color:var(--muted);font-size:.85rem}
-.result{text-align:center}.result-score{font-size:clamp(3.5rem,12vw,6rem);font-weight:950;color:var(--lime);letter-spacing:-5px;margin:10px 0}
-.result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0}
-.result-grid .stat{padding:17px 8px}
-.history{margin-top:24px;text-align:left}.history h3{margin-bottom:8px}.history p{color:var(--muted);font-size:.88rem}
-footer{text-align:center;color:#789187;font-size:.75rem;margin-top:24px}
-@media(max-width:560px){.settings{grid-template-columns:1fr}.answers{grid-template-columns:1fr}.answer{min-height:54px}.stats,.result-grid{grid-template-columns:repeat(3,1fr)}.wrap{padding-top:16px}.game-bottom{align-items:flex-start}}
+:root{
+  --blue:#2563eb;--blue2:#0ea5e9;--navy:#10234b;--ink:#17243b;
+  --muted:#64748b;--pale:#eff6ff;--line:#e5edf8;--white:#fff;
+  --shadow:0 22px 60px rgba(32,83,160,.12);--radius:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#fff;line-height:1.6;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.container{width:min(1120px,calc(100% - 40px));margin:auto}
+.topbar{position:fixed;inset:0 0 auto;z-index:50;background:rgba(255,255,255,.82);backdrop-filter:blur(18px);border-bottom:1px solid rgba(226,237,250,.8)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:850;letter-spacing:-.7px;font-size:1.2rem;color:var(--navy)}
+.brand-logo{height:50px;width:auto;max-width:240px;object-fit:contain;display:block}
+@media(max-width:620px){.brand-logo{height:40px;max-width:190px}}
+
+.navlinks{display:flex;align-items:center;gap:28px;color:#53627b;font-size:.92rem;font-weight:600}
+.navlinks a:hover{color:var(--blue)}
+.nav-cta,.btn{border:0;border-radius:999px;padding:12px 21px;font-weight:750;display:inline-flex;align-items:center;justify-content:center;gap:9px;transition:.25s ease}
+.nav-cta,.btn-primary{color:white;background:linear-gradient(120deg,var(--blue),#168be8);box-shadow:0 10px 24px #2563eb35}
+.nav-cta:hover,.btn-primary:hover{transform:translateY(-3px);box-shadow:0 15px 30px #2563eb45}
+.btn-secondary{background:white;color:var(--navy);border:1px solid var(--line)}
+.btn-secondary:hover{border-color:#9bbcff;transform:translateY(-2px)}
+.menu-btn{display:none;border:1px solid var(--line);background:white;border-radius:12px;padding:9px;color:var(--navy)}
+.hero{position:relative;padding:160px 0 100px;overflow:hidden;background:radial-gradient(ellipse at 80% 10%,#dbeafe 0,transparent 38%),linear-gradient(180deg,#f7fbff 0%,#fff 100%)}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;filter:blur(2px);pointer-events:none}
+.hero:before{width:330px;height:330px;right:-130px;top:140px;background:#bfdbfe55}
+.hero:after{width:190px;height:190px;left:-90px;bottom:0;background:#bae6fd55}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:58px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid #dbeafe;border-radius:999px;background:#fff;color:#2563eb;font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.pulse{width:7px;height:7px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 5px #22c55e20}
+h1{font-size:clamp(2.7rem,5.4vw,4.8rem);line-height:1.04;letter-spacing:-.065em;color:var(--navy);margin:22px 0}
+.gradient-text{background:linear-gradient(100deg,#2563eb,#06a5d8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-copy{max-width:550px;color:var(--muted);font-size:1.08rem}
+.hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
+.trust{display:flex;align-items:center;gap:12px;margin-top:35px;color:#718096;font-size:.86rem}
+.trust-dots{display:flex}.trust-dots span{width:27px;height:27px;border:2px solid white;border-radius:50%;margin-left:-7px;background:linear-gradient(135deg,#bfdbfe,#60a5fa)}.trust-dots span:first-child{margin-left:0}
+.hero-visual{position:relative;min-height:420px;display:grid;place-items:center}
+.browser{width:min(100%,470px);background:white;border:1px solid #e5edf8;border-radius:20px;box-shadow:0 35px 90px #1d4ed822;overflow:hidden;transform:rotate(2deg);animation:float 6s ease-in-out infinite}
+.browser-top{height:42px;border-bottom:1px solid #eef2f8;display:flex;align-items:center;padding:0 15px;gap:6px}.browser-top i{width:8px;height:8px;border-radius:50%;background:#dbeafe}.browser-url{margin-left:12px;background:#f4f7fb;border-radius:6px;height:17px;flex:1}
+.mock-site{padding:28px;background:linear-gradient(135deg,#eff6ff,#fff)}
+.mock-nav{display:flex;justify-content:space-between;align-items:center;font-size:.72rem;font-weight:800;color:#193568}
+.mock-pill{background:#2563eb;color:white;padding:6px 10px;border-radius:20px}
+.mock-title{font-size:2.1rem;line-height:1.05;letter-spacing:-1.5px;color:#15366d;margin:40px 0 12px;max-width:260px;font-weight:900}
+.mock-lines{display:grid;gap:7px}.mock-lines span{height:7px;background:#cbdcf5;border-radius:8px;width:75%}.mock-lines span:nth-child(2){width:57%}
+.mock-button{display:inline-block;margin-top:20px;background:#2563eb;width:105px;height:29px;border-radius:8px}
+.mock-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:32px}.mock-cards span{height:75px;border-radius:10px;background:linear-gradient(145deg,#dbeafe,#f8fbff);border:1px solid #dbeafe}
+.float-card{position:absolute;background:white;border:1px solid #e5edf8;border-radius:15px;padding:13px 16px;box-shadow:var(--shadow);font-size:.82rem;font-weight:750;color:var(--navy);animation:float 5s ease-in-out infinite}
+.float-card small{display:block;color:#718096;font-weight:500}.float-one{left:-5px;top:70px}.float-two{right:-5px;bottom:55px;animation-delay:-2s}
+.section{padding:92px 0}.section-soft{background:#f7faff}
+.section-head{text-align:center;max-width:650px;margin:0 auto 48px}
+.kicker{color:var(--blue);font-weight:850;text-transform:uppercase;letter-spacing:.12em;font-size:.75rem}
+h2{font-size:clamp(2rem,4vw,3rem);line-height:1.12;letter-spacing:-.045em;color:var(--navy);margin:12px 0}
+.section-head p,.muted{color:var(--muted)}
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.service,.project,.price-card,.step{background:white;border:1px solid var(--line);border-radius:var(--radius);padding:27px;transition:.3s ease}
+.service:hover,.project:hover,.price-card:hover{transform:translateY(-7px);box-shadow:var(--shadow);border-color:#c8dcff}
+.icon-box{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:#eaf2ff;color:var(--blue);font-size:1.35rem;margin-bottom:20px}
+.service h3,.project h3{color:var(--navy);font-size:1.12rem;margin-bottom:8px}.service p,.project p{color:var(--muted);font-size:.93rem}
+.pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+.price-card{padding:28px;display:flex;flex-direction:column;position:relative}
+.price-card.featured{border:2px solid #60a5fa;box-shadow:0 18px 50px #2563eb18}
+.popular{position:absolute;right:18px;top:18px;background:#eaf2ff;color:#2563eb;border-radius:99px;padding:5px 10px;font-size:.68rem;font-weight:850}
+.plan-name{font-weight:800;color:var(--navy)}
+.price{font-size:2.6rem;font-weight:900;letter-spacing:-.06em;color:var(--navy);margin:8px 0 0}.price small{font-size:.85rem;letter-spacing:0;color:var(--muted);font-weight:600}
+.plan-desc{font-size:.88rem;color:var(--muted);min-height:48px}
+.features{list-style:none;margin:22px 0 26px;display:grid;gap:11px;font-size:.88rem;color:#53627b;flex:1}
+.features li:before{content:"✓";color:#168bdf;font-weight:900;margin-right:9px}
+.price-card .btn{width:100%}
+.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.project{padding:14px;overflow:hidden}
+.project-art{height:180px;border-radius:14px;margin-bottom:18px;display:grid;place-items:center;overflow:hidden;position:relative}
+.art-one{background:linear-gradient(135deg,#dbeafe,#eff6ff)}.art-two{background:linear-gradient(135deg,#dff7f3,#ecfeff)}.art-three{background:linear-gradient(135deg,#e0e7ff,#f5f3ff)}
+.art-window{width:72%;height:70%;background:white;border-radius:10px;box-shadow:0 15px 30px #1e40af18;padding:13px}
+.art-bar{height:8px;width:38%;background:#2563eb;border-radius:6px;margin-bottom:15px}.art-line{height:6px;width:75%;background:#dbeafe;border-radius:5px;margin:7px 0}.art-block{height:45px;background:#eff6ff;border-radius:6px;margin-top:12px}
+.project-tag{display:inline-block;margin-top:12px;background:#eff6ff;color:#2563eb;border-radius:99px;padding:5px 10px;font-size:.7rem;font-weight:800}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.step{padding:25px}.step-num{font-size:.8rem;font-weight:900;color:#2563eb;background:#eaf2ff;width:35px;height:35px;border-radius:11px;display:grid;place-items:center;margin-bottom:16px}.step h3{color:var(--navy);margin-bottom:7px}.step p{font-size:.9rem;color:var(--muted)}
+.cta-band{border-radius:28px;padding:48px;background:linear-gradient(120deg,#1749b8,#168bdc);color:white;display:flex;align-items:center;justify-content:space-between;gap:25px;overflow:hidden;position:relative}.cta-band:after{content:"";position:absolute;width:300px;height:300px;border:1px solid #ffffff25;border-radius:50%;right:15%;top:-190px;box-shadow:0 0 0 35px #ffffff0b,0 0 0 70px #ffffff08}.cta-band h2{color:white;margin:0 0 8px}.cta-band p{color:#dbeafe}.cta-band .btn{background:white;color:#1749b8;position:relative;z-index:1;white-space:nowrap}
+.contact-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:45px}.contact-info h2{margin-top:10px}.contact-info p{color:var(--muted);margin:15px 0}.contact-form{background:white;border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:var(--shadow)}
+.field{display:grid;gap:7px;margin-bottom:16px}.field label{font-size:.83rem;font-weight:750;color:var(--navy)}.field input,.field textarea,.field select{width:100%;border:1px solid #dce6f3;border-radius:11px;padding:12px 13px;outline:none;color:var(--ink);background:#fbfdff}.field input:focus,.field textarea:focus,.field select:focus{border-color:#60a5fa;box-shadow:0 0 0 3px #dbeafe}.field textarea{min-height:115px;resize:vertical}
+footer{padding:30px 0;border-top:1px solid var(--line);color:#718096;font-size:.85rem}.footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.footer-links{display:flex;gap:20px}
+.reveal{opacity:0;transform:translateY(25px);transition:opacity .7s ease,transform .7s ease}.reveal.visible{opacity:1;transform:translateY(0)}
+@keyframes float{0%,100%{transform:translateY(0) rotate(2deg)}50%{transform:translateY(-13px) rotate(2deg)}}
+@keyframes pulseGlow{0%,100%{box-shadow:0 0 0 0 #60a5fa30}50%{box-shadow:0 0 0 10px #60a5fa00}}
+.modal-backdrop{position:fixed;inset:0;background:#0b1b38a8;backdrop-filter:blur(7px);z-index:100;display:none;align-items:center;justify-content:center;padding:20px;opacity:0;transition:opacity .25s}
+.modal-backdrop.open{display:flex;opacity:1}
+.checkout{background:white;border-radius:24px;width:min(100%,820px);max-height:90vh;overflow:auto;display:grid;grid-template-columns:1fr 1fr;box-shadow:0 30px 90px #06163355;transform:translateY(15px);transition:.25s}
+.modal-backdrop.open .checkout{transform:translateY(0)}
+.checkout-main{padding:32px}.checkout-side{background:#f3f7ff;padding:32px;border-left:1px solid var(--line)}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}.close{border:0;background:#eff6ff;border-radius:50%;width:35px;height:35px;font-size:1.2rem;color:var(--navy)}
+.checkout h2{font-size:1.7rem;margin:0 0 8px}.checkout p{color:var(--muted);font-size:.9rem}
+.checkout-price{font-size:2.6rem;font-weight:900;letter-spacing:-.06em;color:var(--navy);margin:12px 0}
+.checkout-list{list-style:none;display:grid;gap:12px;margin:22px 0;color:#53627b;font-size:.88rem}.checkout-list li:before{content:"✓";color:#168bdf;font-weight:900;margin-right:9px}
+.secure-note{font-size:.78rem;color:#64748b;margin-top:15px}
+.payment-placeholder{border:1px dashed #9bbcff;border-radius:14px;padding:16px;background:#fff;margin-top:20px}
+.payment-placeholder strong{display:block;color:var(--navy);margin-bottom:5px}
+.payment-placeholder span{font-size:.82rem;color:var(--muted)}
+@media(max-width:850px){.hero-grid{grid-template-columns:1fr;gap:20px}.hero-visual{min-height:350px}.services,.pricing,.projects{grid-template-columns:1fr 1fr}.contact-grid{grid-template-columns:1fr}.float-one{left:0}.float-two{right:0}}
+@media(max-width:620px){.container{width:min(100% - 30px,1120px)}.nav{height:68px}.menu-btn{display:block}.navlinks{display:none;position:absolute;top:68px;left:0;right:0;background:white;padding:20px;flex-direction:column;align-items:stretch;border-bottom:1px solid var(--line)}.navlinks.open{display:flex}.nav-cta{display:none}.hero{padding:125px 0 65px}.hero-visual{min-height:300px}.mock-site{padding:20px}.mock-title{font-size:1.65rem;margin-top:28px}.float-card{font-size:.72rem;padding:10px}.section{padding:68px 0}.services,.pricing,.projects,.steps{grid-template-columns:1fr}.section-head{margin-bottom:32px}.cta-band{padding:30px;display:block}.cta-band .btn{margin-top:20px}.checkout{grid-template-columns:1fr}.checkout-side{border-left:0;border-top:1px solid var(--line)}.checkout-main,.checkout-side{padding:24px}.footer-inner{display:block}.footer-links{margin-top:12px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header><div class="brand">JERSEY<span>IQ</span></div><div class="pill">⚽ THE FOOTBALL KIT CHALLENGE</div></header>
+<header class="topbar">
+  <div class="container nav">
+    <a class="brand" href="#home"><img class="brand-logo" src="assets/logo.png" alt="Kagiso Web logo"></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <nav class="navlinks" id="navlinks">
+      <a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#work">Our work</a><a href="#process">How it works</a><a href="#contact">Contact</a>
+    </nav>
+    <a class="nav-cta" href="#pricing">Get started <span>→</span></a>
+  </div>
+</header>
 
 <main>
-<section id="home" class="panel hero">
-  <div class="eyebrow">How well do you know the shirt?</div>
-  <h1>NAME THAT<br><span style="color:var(--lime)">NUMBER.</span></h1>
-  <p class="sub">Recognise the player. Know the number. Beat the clock. Choose a mode and difficulty, then see how long your football knowledge can survive.</p>
-  <div class="settings">
-    <div class="field"><label for="mode">GAME MODE</label><select id="mode"><option value="player">Player → Jersey number</option><option value="number">Jersey number → Player</option></select></div>
-    <div class="field"><label for="level">DIFFICULTY</label><select id="level"><option value="normal">Normal · 10 seconds</option><option value="hard">Hard · 6 seconds</option><option value="ultra">Ultra · 4 seconds</option><option value="deadly">Deadly · 2 seconds</option></select></div>
-    <div class="field"><label for="league">PLAYER POOL</label><select id="league"><option value="all">World football + PSL</option><option value="world">World football</option><option value="psl">PSL focus</option></select></div>
-    <div class="field"><label for="length">ROUND LENGTH</label><select id="length"><option value="10">10 questions</option><option value="15">15 questions</option><option value="20">20 questions</option><option value="0">Endless practice</option></select></div>
+<section class="hero" id="home">
+ <div class="container hero-grid">
+  <div class="reveal">
+   <span class="eyebrow"><span class="pulse"></span> Websites for growing businesses</span>
+   <h1>Make your business look <span class="gradient-text">impossible to ignore.</span></h1>
+   <p class="hero-copy">Modern, mobile-friendly websites that help your business build trust, reach more people and turn visitors into customers.</p>
+   <div class="hero-actions"><a class="btn btn-primary" href="#pricing">Explore packages <span>→</span></a><a class="btn btn-secondary" href="#work">See our work</a></div>
+   <div class="trust"><div class="trust-dots"><span></span><span></span><span></span></div><span>Thoughtful design. Clear pricing. Built for mobile.</span></div>
   </div>
-  <button class="primary" id="start">KICK OFF&nbsp; →</button>
-  <div class="stats">
-    <div class="stat"><strong id="bestHome">0</strong><small>Best score</small></div>
-    <div class="stat"><strong id="playedHome">0</strong><small>Rounds played</small></div>
-    <div class="stat"><strong id="accuracyHome">0%</strong><small>Accuracy</small></div>
+  <div class="hero-visual reveal">
+   <div class="browser">
+    <div class="browser-top"><i></i><i></i><i></i><div class="browser-url"></div></div>
+    <div class="mock-site"><div class="mock-nav"><span>YOUR BUSINESS</span><span class="mock-pill">LET'S TALK</span></div><div class="mock-title">A better first impression starts here.</div><div class="mock-lines"><span></span><span></span></div><span class="mock-button"></span><div class="mock-cards"><span></span><span></span><span></span></div></div>
+   </div>
+   <div class="float-card float-one">✦ Clean design<small>Made for your brand</small></div>
+   <div class="float-card float-two">↗ Mobile ready<small>Looks great on every screen</small></div>
   </div>
+ </div>
 </section>
 
-<section id="game" class="panel hidden">
-  <div class="game-top"><div><div class="eyebrow" id="modeLabel">PLAYER → NUMBER</div><strong id="scoreLabel">SCORE 0</strong></div><button class="secondary" id="quit">Quit</button></div>
-  <div class="questionline"><span id="questionCount">QUESTION 1 / 10</span><span class="timer" id="timer">10.0s</span></div>
-  <div class="progress"><div id="progressBar"></div></div>
-  <div class="prompt" id="prompt">Which number does this player wear?</div>
-  <div class="jersey-stage" id="visual"></div>
-  <div class="answers" id="answers"></div>
-  <div class="feedback" id="feedback" aria-live="polite"></div>
-  <div class="game-bottom"><span>🔥 Streak: <b id="streak">0</b></span><span>Best streak: <b id="bestStreak">0</b></span><span id="poolLabel">WORLD + PSL</span></div>
+<section class="section" id="services">
+ <div class="container">
+  <div class="section-head reveal"><span class="kicker">What we do</span><h2>Everything your website needs.</h2><p>From a polished online introduction to a complete business website, we help you show up professionally online.</p></div>
+  <div class="services">
+   <article class="service reveal"><div class="icon-box">✧</div><h3>Website design</h3><p>Modern layouts, clear messaging and a visual style that fits your business.</p></article>
+   <article class="service reveal"><div class="icon-box">▣</div><h3>Mobile-friendly websites</h3><p>A smooth experience on phones, tablets and desktop computers.</p></article>
+   <article class="service reveal"><div class="icon-box">↗</div><h3>Website refresh</h3><p>Give an outdated website a cleaner look, better structure and fresh energy.</p></article>
+  </div>
+ </div>
 </section>
 
-<section id="result" class="panel result hidden">
-  <div class="eyebrow">FULL TIME</div><h1>ROUND COMPLETE</h1>
-  <div class="result-score" id="finalScore">0</div><p class="sub" id="resultMessage">Good effort!</p>
-  <div class="result-grid">
-    <div class="stat"><strong id="correctStat">0</strong><small>Correct</small></div>
-    <div class="stat"><strong id="accuracyStat">0%</strong><small>Accuracy</small></div>
-    <div class="stat"><strong id="streakStat">0</strong><small>Best streak</small></div>
+<section class="section section-soft" id="pricing">
+ <div class="container">
+  <div class="section-head reveal"><span class="kicker">Simple pricing</span><h2>Choose the right plan.</h2><p>Clear starting prices, with no confusing packages. Select a plan to preview your checkout.</p></div>
+  <div class="pricing">
+   <article class="price-card reveal" data-plan="Starter" data-price="799" data-desc="A simple, professional online presence." data-features="1-page website|Mobile-friendly layout|Contact section|Basic animations">
+    <div class="plan-name">Starter</div><div class="price">R799</div><p class="plan-desc">A simple, professional online presence.</p>
+    <ul class="features"><li>1-page website</li><li>Mobile-friendly layout</li><li>Contact section</li><li>Basic animations</li></ul>
+    <button class="btn btn-secondary choose-plan">Choose Starter →</button>
+   </article>
+   <article class="price-card featured reveal" data-plan="Business" data-price="1499" data-desc="More room to showcase your business." data-features="Up to 5 pages|Mobile-friendly layout|Contact form section|Custom visual design|Basic search setup">
+    <span class="popular">POPULAR</span><div class="plan-name">Business</div><div class="price">R1,499</div><p class="plan-desc">More room to showcase your business.</p>
+    <ul class="features"><li>Up to 5 pages</li><li>Mobile-friendly layout</li><li>Contact form section</li><li>Custom visual design</li><li>Basic search setup</li></ul>
+    <button class="btn btn-primary choose-plan">Choose Business →</button>
+   </article>
+   <article class="price-card reveal" data-plan="Premium" data-price="2499" data-desc="A bigger website with more custom sections." data-features="Up to 8 pages|Custom design direction|Mobile-friendly layout|Enquiry form section|Extra visual details">
+    <div class="plan-name">Premium</div><div class="price">R2,499</div><p class="plan-desc">A bigger website with more custom sections.</p>
+    <ul class="features"><li>Up to 8 pages</li><li>Custom design direction</li><li>Mobile-friendly layout</li><li>Enquiry form section</li><li>Extra visual details</li></ul>
+    <button class="btn btn-secondary choose-plan">Choose Premium →</button>
+   </article>
   </div>
-  <button class="primary" id="again">PLAY AGAIN&nbsp; →</button> <button class="secondary" id="homeBtn">Home</button>
-  <div class="history"><h3>Your stats</h3><p id="historyText"></p></div>
+  <p class="muted" style="text-align:center;font-size:.8rem;margin-top:18px">Prices are starting prices. Final scope and delivery details are confirmed in a quote before work begins.</p>
+ </div>
+</section>
+
+<section class="section" id="work">
+ <div class="container">
+  <div class="section-head reveal"><span class="kicker">Concept projects</span><h2>A glimpse of what we can create.</h2><p>These are illustrative design concepts, not completed client projects.</p></div>
+  <div class="projects">
+   <article class="project reveal"><div class="project-art art-one"><div class="art-window"><div class="art-bar"></div><div class="art-line"></div><div class="art-line"></div><div class="art-block"></div></div></div><h3>Local business</h3><p>A welcoming website for a service-based business.</p><span class="project-tag">BUSINESS CONCEPT</span></article>
+   <article class="project reveal"><div class="project-art art-two"><div class="art-window"><div class="art-bar" style="background:#0f9d8a"></div><div class="art-block" style="height:75px;background:#d8f4ed"></div></div></div><h3>Property showcase</h3><p>A clean layout to highlight properties and enquiries.</p><span class="project-tag">REAL ESTATE CONCEPT</span></article>
+   <article class="project reveal"><div class="project-art art-three"><div class="art-window"><div class="art-bar" style="background:#6d65d9"></div><div style="display:flex;gap:7px;margin-top:15px"><div class="art-block" style="width:50%;margin:0"></div><div class="art-block" style="width:50%;margin:0"></div></div></div></div><h3>Online store</h3><p>A product-focused concept with clear shopping sections.</p><span class="project-tag">STORE CONCEPT</span></article>
+  </div>
+ </div>
+</section>
+
+<section class="section section-soft" id="process">
+ <div class="container">
+  <div class="section-head reveal"><span class="kicker">The process</span><h2>From idea to online.</h2><p>A straightforward process keeps your project clear from the beginning.</p></div>
+  <div class="steps">
+   <article class="step reveal"><div class="step-num">01</div><h3>Tell us about your business</h3><p>Share what you do, what your website should achieve and which package interests you.</p></article>
+   <article class="step reveal"><div class="step-num">02</div><h3>Review your quote</h3><p>We confirm the pages, features, price and timeline before any work starts.</p></article>
+   <article class="step reveal"><div class="step-num">03</div><h3>Build and launch</h3><p>We create the website, review it with you and agree on the launch details.</p></article>
+  </div>
+ </div>
+</section>
+
+<section class="section">
+ <div class="container"><div class="cta-band reveal"><div><h2>Ready to build your online presence?</h2><p>Let's talk about a website that works for your business.</p></div><a class="btn" href="#contact">Start a project <span>→</span></a></div></div>
+</section>
+
+<section class="section section-soft" id="contact">
+ <div class="container contact-grid">
+  <div class="contact-info reveal"><span class="kicker">Get in touch</span><h2>Let's make something great.</h2><p>Tell us a little about your business and the website you have in mind. We'll use your message to prepare the next steps.</p><p><strong style="color:var(--navy)">Kagiso Web</strong><br>Website design for growing businesses.</p></div>
+  <form class="contact-form reveal" id="contactForm">
+   <div class="field"><label for="name">Your name</label><input id="name" name="name" placeholder="e.g. Alex" required></div>
+   <div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" placeholder="you@example.com" required></div>
+   <div class="field"><label for="business">Business name</label><input id="business" name="business" placeholder="Your business"></div>
+   <div class="field"><label for="interest">Which package interests you?</label><select id="interest" name="interest"><option>Not sure yet</option><option>Starter — R799</option><option>Business — R1,499</option><option>Premium — R2,499</option></select></div>
+   <div class="field"><label for="message">Tell us about your project</label><textarea id="message" name="message" placeholder="What does your business do, and what would you like your website to include?"></textarea></div>
+   <button class="btn btn-primary" type="submit">Prepare email enquiry →</button>
+   <p class="muted" style="font-size:.76rem;margin-top:10px">This opens your email app with your enquiry. No information is stored by this demo website.</p>
+  </form>
+ </div>
 </section>
 </main>
-<footer>Jersey IQ · A fan-made football quiz · Stats are saved on this device</footer>
-</div>
-<script>
-const players = [
- {n:"Lionel Messi",club:"Inter Miami",num:10,league:"world",c1:"#75c7e8",c2:"#fff"},
- {n:"Cristiano Ronaldo",club:"Al Nassr",num:7,league:"world",c1:"#f6d34b",c2:"#2450a4"},
- {n:"Kylian Mbappé",club:"Real Madrid",num:10,league:"world",c1:"#fff",c2:"#e22b3b"},
- {n:"Erling Haaland",club:"Manchester City",num:9,league:"world",c1:"#83c9f2",c2:"#fff"},
- {n:"Kevin De Bruyne",club:"Manchester City",num:17,league:"world",c1:"#83c9f2",c2:"#fff"},
- {n:"Jude Bellingham",club:"Real Madrid",num:5,league:"world",c1:"#fff",c2:"#d7b34a"},
- {n:"Vinícius Júnior",club:"Real Madrid",num:7,league:"world",c1:"#fff",c2:"#d7b34a"},
- {n:"Mohamed Salah",club:"Liverpool",num:11,league:"world",c1:"#d92735",c2:"#fff"},
- {n:"Bukayo Saka",club:"Arsenal",num:7,league:"world",c1:"#e52b38",c2:"#fff"},
- {n:"Harry Kane",club:"Bayern Munich",num:9,league:"world",c1:"#d92735",c2:"#fff"},
- {n:"Son Heung-min",club:"Tottenham",num:7,league:"world",c1:"#fff",c2:"#172b57"},
- {n:"Virgil van Dijk",club:"Liverpool",num:4,league:"world",c1:"#d92735",c2:"#fff"},
- {n:"Robert Lewandowski",club:"Barcelona",num:9,league:"world",c1:"#263b9b",c2:"#d92735"},
- {n:"Luka Modrić",club:"Real Madrid",num:10,league:"world",c1:"#fff",c2:"#d7b34a"},
- {n:"Neymar Jr",club:"Santos",num:10,league:"world",c1:"#fff",c2:"#111"},
- {n:"Jérémy Doku",club:"Manchester City",num:11,league:"world",c1:"#83c9f2",c2:"#fff"},
- {n:"Rodri",club:"Manchester City",num:16,league:"world",c1:"#83c9f2",c2:"#fff"},
- {n:"Bruno Fernandes",club:"Manchester United",num:8,league:"world",c1:"#d92735",c2:"#111"},
- {n:"Federico Valverde",club:"Real Madrid",num:8,league:"world",c1:"#fff",c2:"#d7b34a"},
- {n:"Lamine Yamal",club:"Barcelona",num:10,league:"world",c1:"#263b9b",c2:"#d92735"},
- {n:"Sadio Mané",club:"Al Nassr",num:10,league:"world",c1:"#f6d34b",c2:"#2450a4"},
- {n:"Thibaut Courtois",club:"Real Madrid",num:1,league:"world",c1:"#62b77b",c2:"#fff"},
- {n:"Antoine Griezmann",club:"Atlético Madrid",num:7,league:"world",c1:"#d92735",c2:"#172b57"},
- {n:"Cole Palmer",club:"Chelsea",num:10,league:"world",c1:"#72b8ed",c2:"#fff"},
- {n:"Phil Foden",club:"Manchester City",num:47,league:"world",c1:"#83c9f2",c2:"#fff"},
- {n:"Son Heung-min",club:"Tottenham",num:7,league:"world",c1:"#fff",c2:"#172b57"},
- {n:"Themba Zwane",club:"Mamelodi Sundowns",num:18,league:"psl",c1:"#f6df38",c2:"#174c9c"},
- {n:"Ronwen Williams",club:"Mamelodi Sundowns",num:30,league:"psl",c1:"#f6df38",c2:"#174c9c"},
- {n:"Peter Shalulile",club:"Mamelodi Sundowns",num:38,league:"psl",c1:"#f6df38",c2:"#174c9c"},
- {n:"Teboho Mokoena",club:"Mamelodi Sundowns",num:4,league:"psl",c1:"#f6df38",c2:"#174c9c"},
- {n:"Marcelo Allende",club:"Mamelodi Sundowns",num:11,league:"psl",c1:"#f6df38",c2:"#174c9c"},
- {n:"Relebohile Mofokeng",club:"Orlando Pirates",num:38,league:"psl",c1:"#111",c2:"#fff"},
- {n:"Evidence Makgopa",club:"Orlando Pirates",num:17,league:"psl",c1:"#111",c2:"#fff"},
- {n:"Thembinkosi Lorch",club:"Orlando Pirates",num:3,league:"psl",c1:"#111",c2:"#fff"},
- {n:"Deon Hotto",club:"Orlando Pirates",num:5,league:"psl",c1:"#111",c2:"#fff"},
- {n:"Itumeleng Khune",club:"Kaizer Chiefs",num:1,league:"psl",c1:"#f2c52d",c2:"#111"},
- {n:"Ashley Du Preez",club:"Kaizer Chiefs",num:9,league:"psl",c1:"#f2c52d",c2:"#111"},
- {n:"Mduduzi Shabalala",club:"Kaizer Chiefs",num:42,league:"psl",c1:"#f2c52d",c2:"#111"},
- {n:"Khama Billiat",club:"Kaizer Chiefs",num:11,league:"psl",c1:"#f2c52d",c2:"#111"},
- {n:"Iqraam Rayners",club:"Mamelodi Sundowns",num:17,league:"psl",c1:"#f6df38",c2:"#174c9c"},
- {n:"Patrick Maswanganyi",club:"Orlando Pirates",num:10,league:"psl",c1:"#111",c2:"#fff"}
-];
 
-const $=id=>document.getElementById(id);
-const durations={normal:10,hard:6,ultra:4,deadly:2};
-let state={pool:[],current:null,score:0,correct:0,asked:0,streak:0,bestStreak:0,seconds:10,remaining:10,timer:null,locked:false,mode:"player",length:10};
-let stats=JSON.parse(localStorage.getItem("jerseyiq-stats")||'{"best":0,"played":0,"correct":0,"total":0,"bestStreak":0}');
-function saveStats(){localStorage.setItem("jerseyiq-stats",JSON.stringify(stats));renderStats()}
-function renderStats(){$("bestHome").textContent=stats.best;$("playedHome").textContent=stats.played;$("accuracyHome").textContent=(stats.total?Math.round(stats.correct/stats.total*100):0)+"%"}
-function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
-function jerseySVG(p){return `<svg class="jersey" viewBox="0 0 220 230" role="img" aria-label="Illustrated football shirt for ${p.club}"><defs><linearGradient id="fabric" x2="0" y2="1"><stop stop-color="${p.c1}"/><stop offset="1" stop-color="${p.c2}"/></linearGradient></defs><path d="M70 18 L91 8 Q110 25 129 8 L150 18 L207 57 L184 99 L158 84 L158 218 L62 218 L62 84 L36 99 L13 57 Z" fill="url(#fabric)" stroke="#ffffff88" stroke-width="3"/><path d="M91 8 Q110 37 129 8" fill="none" stroke="#14251d" stroke-width="8"/><path d="M110 46 V218" stroke="${p.c2}" stroke-width="9" opacity=".45"/><text x="110" y="137" text-anchor="middle" font-size="58" font-weight="900" fill="${p.c1==="#fff"||p.c1==="#f6df38"||p.c1==="#f6d34b"||p.c1==="#72b8ed"?"#102015":"#fff"}">${p.num}</text><text x="110" y="160" text-anchor="middle" font-size="9" font-weight="800" fill="${p.c1==="#fff"||p.c1==="#f6df38"||p.c1==="#f6d34b"||p.c1==="#72b8ed"?"#102015":"#fff"}">${p.club.toUpperCase()}</text></svg>`}
-function startGame(){
- clearInterval(state.timer);
- const league=$("league").value;
- state.pool=players.filter(p=>league==="all"||p.league===league);
- state.mode=$("mode").value;state.length=Number($("length").value);
- state.score=0;state.correct=0;state.asked=0;state.streak=0;state.bestStreak=0;state.locked=false;
- state.seconds=durations[$("level").value];$("home").classList.add("hidden");$("result").classList.add("hidden");$("game").classList.remove("hidden");
- $("modeLabel").textContent=state.mode==="player"?"PLAYER → NUMBER":"NUMBER → PLAYER";
- $("poolLabel").textContent=league==="all"?"WORLD + PSL":league.toUpperCase();
- nextQuestion();
+<footer><div class="container footer-inner"><div><a class="brand" href="#home"><img class="brand-logo" src="assets/logo.png" alt="Kagiso Web logo"></a><p style="margin-top:9px">© <span id="year"></span> Kagiso Web. All rights reserved.</p></div><div class="footer-links"><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#contact">Contact</a></div></div></footer>
+
+<div class="modal-backdrop" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+ <div class="checkout">
+  <div class="checkout-main">
+   <div class="modal-head"><a class="brand" href="#home"><img class="brand-logo" src="assets/logo.png" alt="Kagiso Web logo"></a><button class="close" id="closeModal" aria-label="Close checkout">×</button></div>
+   <span class="kicker">Plan checkout</span><h2 id="checkoutTitle">Your website plan</h2><p>Review your selection before requesting a quote.</p>
+   <div class="checkout-price" id="checkoutPrice">R799</div><strong id="checkoutPlan" style="color:var(--navy)">Starter plan</strong>
+   <ul class="checkout-list" id="checkoutFeatures"></ul>
+   <div class="payment-placeholder"><strong>Secure payment setup coming next</strong><span>Your final quote and payment instructions will be confirmed with you. This preview does not collect card details or process payments.</span></div>
+   <p class="secure-note">🔒 Never enter card details into this website.</p>
+  </div>
+  <div class="checkout-side">
+   <span class="kicker">Order summary</span><h2 style="margin-top:12px">A clear plan for your next step.</h2><p id="checkoutDesc">A simple, professional online presence.</p>
+   <div style="border-top:1px solid #dce7f7;margin-top:25px;padding-top:18px;display:flex;justify-content:space-between;gap:12px"><strong style="color:var(--navy)">Estimated total</strong><strong id="checkoutTotal" style="color:var(--navy)">R799</strong></div>
+   <p style="font-size:.78rem;margin-top:12px">The final scope, delivery timeline and price are confirmed in writing before work begins.</p>
+   <a class="btn btn-primary" href="#contact" id="quoteFromCheckout" style="width:100%;margin-top:25px">Request this package →</a>
+   <button class="btn btn-secondary" id="backToPlans" style="width:100%;margin-top:10px">Back to plans</button>
+  </div>
+ </div>
+</div>
+
+<script>
+// Add your public business email address here before publishing.
+const BUSINESS_EMAIL = "kagisowebsa@gmail.com";
+
+document.getElementById("year").textContent = new Date().getFullYear();
+const menuBtn = document.getElementById("menuBtn");
+const navlinks = document.getElementById("navlinks");
+menuBtn.addEventListener("click", () => {
+  const open = navlinks.classList.toggle("open");
+  menuBtn.setAttribute("aria-expanded", String(open));
+});
+navlinks.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+  navlinks.classList.remove("open"); menuBtn.setAttribute("aria-expanded","false");
+}));
+
+// Repeating scroll reveal: elements animate again when they leave and re-enter view.
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add("visible");
+    else entry.target.classList.remove("visible");
+  });
+}, {threshold: 0.12});
+document.querySelectorAll(".reveal").forEach(el => revealObserver.observe(el));
+
+const modal = document.getElementById("checkoutModal");
+const money = amount => "R" + Number(amount).toLocaleString("en-ZA");
+function openCheckout(card) {
+  const plan = card.dataset.plan, price = card.dataset.price;
+  document.getElementById("checkoutPlan").textContent = plan + " plan";
+  document.getElementById("checkoutPrice").textContent = money(price);
+  document.getElementById("checkoutTotal").textContent = money(price);
+  document.getElementById("checkoutDesc").textContent = card.dataset.desc;
+  document.getElementById("checkoutFeatures").innerHTML = card.dataset.features.split("|").map(item => `<li>${item}</li>`).join("");
+  document.getElementById("interest").value = plan + " — " + money(price);
+  modal.classList.add("open"); document.body.style.overflow = "hidden";
 }
-function nextQuestion(){
- clearInterval(state.timer);state.locked=false;
- if(state.length>0&&state.asked>=state.length){finish();return}
- const p=state.pool[Math.floor(Math.random()*state.pool.length)];state.current=p;state.asked++;
- $("questionCount").textContent=state.length?`QUESTION ${state.asked} / ${state.length}`:`QUESTION ${state.asked}`;
- $("prompt").textContent=state.mode==="player"?"Which jersey number is associated with this player?":"Which player is associated with this jersey number?";
- $("visual").innerHTML=jerseySVG(p);
- if(state.mode==="player"){
-   $("visual").innerHTML=`<div style="text-align:center"><div style="font-size:clamp(1.8rem,6vw,3rem);font-weight:950;letter-spacing:-1px">${p.n}</div><div style="color:var(--muted);margin-top:6px">${p.club}</div><div style="font-size:3.2rem;margin-top:14px">⚽</div></div>`;
- } else {$("visual").innerHTML=jerseySVG(p)}
- let choices;
- if(state.mode==="player"){
-   choices=shuffle([p.num,...shuffle(state.pool.filter(x=>x.num!==p.num).map(x=>x.num)).slice(0,2)]);
- }else{
-   choices=shuffle([p.n,...shuffle(state.pool.filter(x=>x.n!==p.n).map(x=>x.n)).slice(0,2)]);
- }
- $("answers").innerHTML="";
- choices.forEach(choice=>{const b=document.createElement("button");b.className="answer";b.textContent=state.mode==="player"?choice:choice;b.onclick=()=>answer(choice,b);$("answers").appendChild(b)});
- $("feedback").textContent="";$("scoreLabel").textContent="SCORE "+state.score;$("streak").textContent=state.streak;$("bestStreak").textContent=state.bestStreak;
- $("progressBar").style.width=state.length?`${(state.asked-1)/state.length*100}%`:"0%";
- state.remaining=state.seconds;updateTimer();state.timer=setInterval(()=>{state.remaining=Math.max(0,state.remaining-.1);updateTimer();if(state.remaining<=0)answer(null,null)},100);
-}
-function updateTimer(){$("timer").textContent=state.remaining.toFixed(1)+"s";$("timer").classList.toggle("danger",state.remaining<=2)}
-function answer(choice,button){
- if(state.locked)return;state.locked=true;clearInterval(state.timer);
- const good=state.mode==="player"?choice===state.current.num:choice===state.current.n;
- [...$("answers").children].forEach(b=>{b.disabled=true;const val=state.mode==="player"?Number(b.textContent):b.textContent;if((state.mode==="player"?val===state.current.num:val===state.current.n))b.classList.add("correct")});
- if(button&&!good)button.classList.add("wrong");
- if(good){state.correct++;state.streak++;state.bestStreak=Math.max(state.bestStreak,state.streak);state.score+=10+Math.ceil(state.remaining);$("feedback").textContent="✓ Correct! +"+(10+Math.ceil(state.remaining))+" points";$("feedback").style.color="var(--lime)"}
- else{state.streak=0;$("feedback").textContent=choice===null?"⏱ Time's up! ":"Not quite! "+state.current.n+" wears "+state.current.num+".";if(state.mode==="number")$("feedback").textContent=choice===null?"⏱ Time's up! ":"Not quite! "+state.current.n+" is the player."; $("feedback").style.color="var(--red)"}
- $("scoreLabel").textContent="SCORE "+state.score;$("streak").textContent=state.streak;$("bestStreak").textContent=state.bestStreak;
- $("progressBar").style.width=state.length?`${state.asked/state.length*100}%`:"0%";
- setTimeout(nextQuestion,950);
-}
-function finish(){
- clearInterval(state.timer);$("game").classList.add("hidden");$("result").classList.remove("hidden");
- const acc=state.asked?Math.round(state.correct/state.asked*100):0;
- $("finalScore").textContent=state.score;$("correctStat").textContent=state.correct+"/"+state.asked;$("accuracyStat").textContent=acc+"%";$("streakStat").textContent=state.bestStreak;
- $("resultMessage").textContent=acc>=80?"Outstanding football knowledge. You're a kit expert!":acc>=50?"Good game. Keep sharpening that football knowledge.":"Every football expert starts somewhere. Run it back!";
- stats.played++;stats.correct+=state.correct;stats.total+=state.asked;stats.best=Math.max(stats.best,state.score);stats.bestStreak=Math.max(stats.bestStreak,state.bestStreak);saveStats();
- $("historyText").textContent=`Rounds played: ${stats.played} · Overall accuracy: ${stats.total?Math.round(stats.correct/stats.total*100):0}% · Highest score: ${stats.best} · Best streak: ${stats.bestStreak}`;
-}
-function home(){clearInterval(state.timer);$("game").classList.add("hidden");$("result").classList.add("hidden");$("home").classList.remove("hidden");renderStats()}
-$("start").onclick=startGame;$("again").onclick=startGame;$("homeBtn").onclick=home;$("quit").onclick=home;
-document.addEventListener("visibilitychange",()=>{if(document.hidden&&!$("game").classList.contains("hidden")&&!state.locked){clearInterval(state.timer);state.locked=true;$("feedback").textContent="Game ended because you left the tab.";setTimeout(finish,700)}});
-renderStats();
+function closeCheckout() { modal.classList.remove("open"); document.body.style.overflow = ""; }
+document.querySelectorAll(".choose-plan").forEach(button => {
+  button.addEventListener("click", () => openCheckout(button.closest(".price-card")));
+});
+document.getElementById("closeModal").addEventListener("click", closeCheckout);
+document.getElementById("backToPlans").addEventListener("click", closeCheckout);
+modal.addEventListener("click", event => { if(event.target === modal) closeCheckout(); });
+document.addEventListener("keydown", event => { if(event.key === "Escape") closeCheckout(); });
+document.getElementById("quoteFromCheckout").addEventListener("click", closeCheckout);
+
+document.getElementById("contactForm").addEventListener("submit", event => {
+  event.preventDefault();
+  if (BUSINESS_EMAIL === "YOUR_EMAIL_HERE") {
+    alert("Before publishing, add your business email address in the BUSINESS_EMAIL setting near the bottom of index.html.");
+    return;
+  }
+  const data = new FormData(event.currentTarget);
+  const subject = encodeURIComponent("Kagiso Web enquiry — " + (data.get("business") || data.get("name")));
+  const body = encodeURIComponent(
+    "Name: " + data.get("name") + "\nEmail: " + data.get("email") +
+    "\nBusiness: " + data.get("business") + "\nPackage: " + data.get("interest") +
+    "\n\nProject details:\n" + data.get("message")
+  );
+  window.location.href = `mailto:${BUSINESS_EMAIL}?subject=${subject}&body=${body}`;
+});
 </script>
-</body></html>
+</body>
+</html>
