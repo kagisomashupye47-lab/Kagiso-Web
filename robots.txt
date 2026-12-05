@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kagisomashupye47-lab.github.io/Kagiso-Web/sitemap.xml
